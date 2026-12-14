@@ -1,0 +1,8 @@
+let offset = 10 in
+let addOffset = \x -> x + offset in
+[
+  addOffset 5,
+  take 8 fibs,
+  take 5 (filter (\p -> p > 10) primes),
+  sum (map (\x -> x * x) (range 1 5))
+]

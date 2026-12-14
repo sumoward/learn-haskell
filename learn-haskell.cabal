@@ -1,0 +1,38 @@
+cabal-version:      3.0
+name:               learn-haskell
+version:            0.1.0.0
+synopsis:           An expression interpreter and JSON parser for learning Haskell
+license:            MIT
+license-file:       LICENSE
+build-type:         Simple
+extra-source-files: examples/demo.expr, examples/sample.json
+
+common warnings
+  default-language: GHC2021
+  ghc-options:      -Wall -Werror -Wcompat -Widentities
+                    -Wincomplete-record-updates -Wincomplete-uni-patterns
+                    -Wpartial-fields -Wredundant-constraints
+  build-depends:    base >=4.18 && <5
+
+library
+  import:           warnings
+  hs-source-dirs:   src
+  exposed-modules:  LearnHaskell.Parser
+                    LearnHaskell.Streams
+                    LearnHaskell.Expr
+                    LearnHaskell.ExprParser
+                    LearnHaskell.Eval
+                    LearnHaskell.Json
+
+executable learn-haskell
+  import:           warnings
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  build-depends:    learn-haskell
+
+test-suite learn-haskell-test
+  import:           warnings
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Main.hs
+  build-depends:    learn-haskell

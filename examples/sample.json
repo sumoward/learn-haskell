@@ -1,0 +1,7 @@
+{
+  "language": "Haskell",
+  "day": 4,
+  "topics": ["parsing", "types", "laziness"],
+  "symbols": ["\u03bb", "\uD83D\uDE80"],
+  "details": {"dependencies": 0, "isLazy": true, "notes": null}
+}
