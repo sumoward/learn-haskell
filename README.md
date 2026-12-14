@@ -114,3 +114,14 @@ See the [GitHub Wiki](https://github.com/sumoward/learn-haskell/wiki)
 for the setup guide and notes on building this with an agent. The
 [`wiki/`](wiki/) directory contains the source pages so they are
 readable here even before the hosted wiki is initialized.
+
+## Documentation
+
+- [Wiki seed pages](wiki/Home.md), including [AI Lessons Learned](wiki/AI-Lessons-Learned.md) — to be published to the GitHub wiki
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
