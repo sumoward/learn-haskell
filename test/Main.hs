@@ -152,6 +152,9 @@ streamTests =
   , result "taking one does not force the next mapped item"
       "take 1 (map (\\x -> 1 / (1 - x)) nats)" "[1]"
   , result "tail stays lazy" "take 3 (tail fibs)" "[1, 1, 2]"
+  , result "the finite Fibonacci prefix does not force overflow" "len (take 1477 fibs)" "1477"
+  , evalFailure "Fibonacci stream reports overflow when consumed"
+      "take 1478 fibs" (InvalidArgument "numeric overflow in stream")
   , evalFailure "taking a failed mapped item surfaces its error"
       "take 2 (map (\\x -> 1 / (1 - x)) nats)" DivisionByZero
   , evalFailure "failing stream predicate surfaces its error"

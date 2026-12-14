@@ -22,7 +22,12 @@ defaultEnv =
   , binaryBuiltin "range" rangeValues
   ]
   where
-    numericStream = VStream . map (VNum . fromInteger)
+    numericStream = VStream . map (either VStreamError id . numericValue)
+    numericValue n
+      | isInfinite value || isNaN value = Left (InvalidArgument "numeric overflow in stream")
+      | otherwise = Right (VNum value)
+      where
+        value = fromInteger n
     unaryBuiltin name f = (name, VBuiltin name f)
     binaryBuiltin name f = unaryBuiltin name $ \x -> Right (VBuiltin name (f x))
     sumValues xs = VNum <$> foldM (\acc value -> num value >>= finiteResult . (+ acc)) 0 xs

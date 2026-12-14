@@ -51,7 +51,20 @@ implementation from one that merely happens to work on short lists.
 
 ## CI and Devin Review
 
-Pending: hosted GitHub Actions and Devin Review had not run when this
-page was written. Record the first check and review outcomes here,
-including findings, reproductions, and fixes if any. The checks above
-were run locally; they are not evidence that the hosted checks passed.
+On the first PR commit, the Ubuntu build, test suite, and demo passed.
+The macOS check was still running when the overflow regression was
+reproduced. The original tests exercised short stream prefixes, which
+were all finite, so a passing suite did not rule out long-prefix bugs.
+
+Devin Review found that `take 1478 fibs` printed `Infinity` as a
+successful result. The source Fibonacci stream uses exact `Integer`
+values, but the interpreter converts each element to `Double`.
+GHC accepts that conversion because the types are correct; a value
+outside the finite range can still overflow at runtime.
+
+The fix validates each conversion when the element is demanded and
+uses the existing deferred stream error to report
+`numeric overflow in stream`. Two regression tests cover the boundary:
+the first 1,477 elements remain usable, but asking for the next one
+returns the overflow error. Checks for subsequent commits are on
+[PR #1](https://github.com/sumoward/learn-haskell/pull/1/checks).
